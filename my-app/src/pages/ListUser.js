@@ -4,7 +4,9 @@ const UserList = () => {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/users2")
+    fetch(
+      "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/users2",
+    )
       .then((response) => response.json())
       .then((data) => {
         console.log("Dohvaćeni useri:", data);

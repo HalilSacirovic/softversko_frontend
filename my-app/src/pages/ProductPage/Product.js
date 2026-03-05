@@ -65,13 +65,16 @@ const Product = () => {
       produkt_id: params.id,
     };
 
-    fetch("http://localhost:5000/cart", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    fetch(
+      "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/cart",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
       },
-      body: JSON.stringify(data),
-    })
+    )
       .then((response) => response.json())
       .then((data) => {
         console.log(data);
@@ -83,7 +86,10 @@ const Product = () => {
   };
 
   React.useEffect(() => {
-    fetch("http://localhost:5000/rental-item/" + params.id)
+    fetch(
+      "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/" +
+        params.id,
+    )
       .then((response) => response.json())
       .then((data) => {
         console.log("Dohvaćeni produkti:", data);
@@ -95,7 +101,9 @@ const Product = () => {
         console.error("Došlo je do greške:", error);
       });
 
-    fetch(`http://localhost:5000/review/${params.id}`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/review/${params.id}`,
+    )
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -110,7 +118,9 @@ const Product = () => {
         console.error("Došlo je do greške:", error);
       });
 
-    fetch(`http://localhost:5000/incart`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/incart`,
+    )
       .then((response) => response.json())
       .then((data) => {
         setIsInCart(data);
@@ -123,7 +133,9 @@ const Product = () => {
 
   console.log("userati", userRatingId);
   useEffect(() => {
-    fetch(`http://localhost:5000/review_user/${userRatingId}`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/review_user/${userRatingId}`,
+    )
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data)) {

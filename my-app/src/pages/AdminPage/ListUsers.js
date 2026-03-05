@@ -22,7 +22,7 @@ const UserTable = () => {
 
   const handleSearch = (value) => {
     const filtered = users.filter((item) =>
-      item.first_name.toLowerCase().includes(value.toLowerCase())
+      item.first_name.toLowerCase().includes(value.toLowerCase()),
     );
     setFilteredUsers(filtered); // Ažuriraj filtriranu listu
   };
@@ -47,7 +47,9 @@ const UserTable = () => {
 
   useEffect(() => {
     const fetchUsers = async () => {
-      const response = await fetch("http://localhost:5000/users");
+      const response = await fetch(
+        "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/users",
+      );
       const data = await response.json();
       setUsers(data);
       setFilteredUsers(data);
@@ -58,13 +60,16 @@ const UserTable = () => {
 
   const handleDeleteUser = (id) => {
     const confirmDelete = window.confirm(
-      `Da li ste sigurni da želite da obrišete korisnika sa ID: ${id}?`
+      `Da li ste sigurni da želite da obrišete korisnika sa ID: ${id}?`,
     );
 
     if (confirmDelete) {
-      fetch(`http://localhost:5000/user/${id}`, {
-        method: "DELETE",
-      })
+      fetch(
+        `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/user/${id}`,
+        {
+          method: "DELETE",
+        },
+      )
         .then((response) => {
           if (response.ok) {
             alert(`Korisnik sa ID: ${id} je obrisan.`);
@@ -85,19 +90,19 @@ const UserTable = () => {
     if (!selectedUser) return;
     try {
       const response = await fetch(
-        `http://localhost:5000/user/${selectedUser.id}`,
+        `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/user/${selectedUser.id}`,
         {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(selectedUser),
-        }
+        },
       );
 
       if (response.ok) {
         const updatedUsers = users.map((user) =>
-          user.id === selectedUser.id ? selectedUser : user
+          user.id === selectedUser.id ? selectedUser : user,
         );
         setUsers(updatedUsers);
         setFilteredUsers(updatedUsers);

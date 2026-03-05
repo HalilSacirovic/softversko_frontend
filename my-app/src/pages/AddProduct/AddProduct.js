@@ -73,10 +73,13 @@ const AddRentalItem = () => {
       formData.append("availability", productDetails.availability);
       formData.append("posted_by", currentUser);
 
-      const response = await fetch("http://localhost:5000/add-rental-item", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/add-rental-item",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       const result = await response.json();
 

@@ -23,13 +23,14 @@ const AddReview = ({ productId, userId }) => {
   const user = getUserFromToken(token);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/review/${productId}`)
+    fetch(`softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/
+review/${productId}`)
       .then((response) => response.json())
       .then((data) => {
         if (Array.isArray(data)) {
           setReviews(data);
           const alreadyReviewed = data.some(
-            (review) => review.user_id === user.userId
+            (review) => review.user_id === user.userId,
           );
           console.log(alreadyReviewed, "alreadyreviews");
           setHasReviewed(alreadyReviewed);

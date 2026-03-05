@@ -103,7 +103,9 @@ const ProfilePage = () => {
 
   // Reviews
   useEffect(() => {
-    fetch(`http://localhost:5000/review_user/${params.id}`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/review_user/${params.id}`,
+    )
       .then((r) => r.json())
       .then((data) => setReviewData(Array.isArray(data) ? data : []))
       .catch((error) => console.error("Došlo je do greške:", error));
@@ -111,7 +113,9 @@ const ProfilePage = () => {
 
   // Profile data
   useEffect(() => {
-    fetch(`http://localhost:5000/userprofile/${params.id}`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/userprofile/${params.id}`,
+    )
       .then((r) => r.json())
       .then((data) => setProfileData(data || {}))
       .catch((err) => console.error("Error fetching profile:", err.message));
@@ -119,7 +123,9 @@ const ProfilePage = () => {
 
   // User products
   useEffect(() => {
-    fetch(`http://localhost:5000/user_products/${params.id}`)
+    fetch(
+      `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/user_products/${params.id}`,
+    )
       .then((r) => r.json())
       .then((data) => setProductData(Array.isArray(data) ? data : []))
       .catch((error) => console.error("Došlo je do greške:", error));
@@ -149,7 +155,7 @@ const ProfilePage = () => {
   const handleEditProduct = () => {
     if (selectedProduct) {
       fetch(
-        `http://localhost:5000/rental_items_patch/${selectedProduct.product_id}`,
+        `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/rental_items_patch/${selectedProduct.product_id}`,
       )
         .then((r) => r.json())
         .then((data) => setProductDataPatch(Array.isArray(data) ? data : []))

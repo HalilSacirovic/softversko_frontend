@@ -69,7 +69,9 @@ const HomePage = () => {
 
   // Fetch
   React.useEffect(() => {
-    fetch("http://localhost:5000/rental-items")
+    fetch(
+      "https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/rental-items",
+    )
       .then((response) => response.json())
       .then((data) => {
         setProducts(data || []);
@@ -102,7 +104,7 @@ const HomePage = () => {
       list = list.filter((item) =>
         String(item?.name || "")
           .toLowerCase()
-          .includes(q)
+          .includes(q),
       );
     }
 
@@ -122,7 +124,7 @@ const HomePage = () => {
     // 4) condition filter
     if (condition !== "all") {
       list = list.filter(
-        (item) => String(item?.item_condition || "") === String(condition)
+        (item) => String(item?.item_condition || "") === String(condition),
       );
     }
 

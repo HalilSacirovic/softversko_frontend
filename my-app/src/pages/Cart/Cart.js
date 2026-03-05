@@ -42,7 +42,9 @@ const CartPage = () => {
   useEffect(() => {
     if (user && user.userId) {
       // Ako postoji korisnik, pozovemo API za korpu
-      fetch(`http://localhost:5000/cart/${user.userId}`)
+      fetch(
+        `https://softversko-backend-1-ps0cxit3r-electronichubv-9903s-projects.vercel.app/cart/${user.userId}`,
+      )
         .then((response) => response.json())
         .then((data) => {
           if (Array.isArray(data)) {
